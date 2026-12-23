@@ -377,11 +377,11 @@ footer{background:var(--green);padding:40px 48px;display:flex;align-items:center
           <label class="form-label" data-en="Tell Us About Your Land" data-fr="Décrivez Votre Terrain">Tell Us About Your Land</label>
           <textarea class="form-input" id="f-message" placeholder="Acreage, location, any details..."></textarea>
         </div>
-        <button class="form-btn" onclick="submitForm()" data-en="Send My Information →" data-fr="Envoyer mes Informations →">Send My Information →</button>
+        <button class="form-btn" onclick="submitForm()" data-en="Open Email Draft →" data-fr="Ouvrir le brouillon →">Open Email Draft →</button>
       </div>
       <div class="form-success" id="form-success">
         <div class="form-success-icon">✅</div>
-        <div class="form-success-text" data-en="Thank you! We'll contact you within 24 hours." data-fr="Merci ! Nous vous contacterons dans les 24 heures.">Thank you! We'll contact you within 24 hours.</div>
+        <div class="form-success-text" data-en="Email draft prepared. Send it from your email application." data-fr="Brouillon préparé. Envoyez-le depuis votre messagerie.">Email draft prepared. Send it from your email application.</div>
       </div>
     </div>
   </div>
@@ -495,7 +495,7 @@ function submitForm(){
   const subject = encodeURIComponent('Land Sale Inquiry — MT Multiservices LLC');
   const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nLocation: ${location}\n\nMessage:\n${message}`);
   window.location.href = `mailto:mtballo90@gmail.com?subject=${subject}&body=${body}`;
-  document.getElementById('contact-form').style.display='none';
+  
   document.getElementById('form-success').style.display='block';
 }
 
