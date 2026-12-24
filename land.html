@@ -190,7 +190,7 @@ footer{background:var(--green);padding:40px 48px;display:flex;align-items:center
   footer{flex-direction:column;gap:12px;text-align:center;padding:32px 24px}
 }
 </style>
-</head>
+<link rel="canonical" href="https://mtmultiservicesllc.com/land.html"><meta property="og:type" content="website"><meta property="og:title" content="Georgia land opportunities | MT Multiservices LLC"><meta property="og:description" content="Vacant land opportunities in Georgia."><meta property="og:url" content="https://mtmultiservicesllc.com/land.html"><meta property="og:image" content="https://mtmultiservicesllc.com/assets/global-port.webp"><meta name="twitter:card" content="summary_large_image"></head>
 <body>
 
 <!-- NAV -->
@@ -472,6 +472,7 @@ footer{background:var(--green);padding:40px 48px;display:flex;align-items:center
 let lang = 'en';
 function toggleLang(){
   lang = lang==='en' ? 'fr' : 'en';
+  document.documentElement.lang=lang;try{localStorage.setItem('mt-lang',lang)}catch{}
   document.getElementById('langToggle').textContent = lang==='en' ? 'FR' : 'EN';
   document.querySelectorAll('[data-en]').forEach(el=>{
     if(el.tagName!=='INPUT' && el.tagName!=='TEXTAREA')
@@ -482,6 +483,7 @@ function toggleLang(){
   else t.innerHTML = 'We Buy<br><em>Vacant Land</em><br>Fast in Georgia';
 }
 
+try{if(localStorage.getItem('mt-lang')==='fr')toggleLang()}catch{}
 // FORM
 function submitForm(){
   const name = document.getElementById('f-name').value.trim();
