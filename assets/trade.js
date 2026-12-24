@@ -1,5 +1,9 @@
-const form=document.getElementById('rfq-form'),statusEl=document.getElementById('rfq-status');
-function inquiry(){const d=new FormData(form);return ['Company: '+d.get('company'),'Contact: '+d.get('contact'),'Email: '+d.get('email'),'Product: '+d.get('product'),'Quantity: '+d.get('quantity'),'Destination: '+d.get('destination'),'Specifications: '+d.get('spec')].join('\n');}
+const form=document.getElementById('rfq-form');
+const statusEl=form.querySelector('.inquiry-status');
 document.querySelectorAll('[data-product]').forEach(a=>a.addEventListener('click',()=>{form.elements.product.value=a.dataset.product;}));
-form.addEventListener('submit',e=>{e.preventDefault();statusEl.textContent=currentLang==='fr'?'Brouillon préparé. Envoyez-le depuis votre messagerie.':'Draft prepared. Send it from your email application.';location.href='mailto:mt.multiservices.llc@gmail.com?subject='+encodeURIComponent('Global sourcing inquiry — '+form.elements.product.value)+'&body='+encodeURIComponent(inquiry());});
-document.getElementById('copy-rfq').addEventListener('click',async()=>{if(!form.reportValidity())return;try{await navigator.clipboard.writeText(inquiry());statusEl.textContent=currentLang==='fr'?'Demande copiée.':'Inquiry copied.';}catch{const area=document.createElement('textarea');area.value=inquiry();area.readOnly=true;statusEl.replaceChildren(area);area.focus();area.select();}});
+document.getElementById('copy-rfq').addEventListener('click',async()=>{
+ if(!form.reportValidity())return;
+ const message=window.MTInquiryBody(form);
+ try {await navigator.clipboard.writeText(message);statusEl.textContent=currentLang==='fr'?'Demande copiée.':'Inquiry copied.';}
+ catch {const area=document.createElement('textarea');area.value=message;area.readOnly=true;statusEl.replaceChildren(area);area.focus();area.select();}
+});

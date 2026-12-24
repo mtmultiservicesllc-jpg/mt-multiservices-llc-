@@ -9,3 +9,19 @@ section.dom,section.svs,section.win,section.cts,section.cont{padding:80px clamp(
 @media(max-width:490px){.division-grid,.product-grid,.rfq form{grid-template-columns:1fr}.division>img,.division-art{height:180px}.hero-actions .action{width:100%}.hero-desc{margin-bottom:24px}.newnav{padding:0 13px;gap:8px}.languages .lb{padding:6px}.menu-toggle{padding:0 4px}.brand-name>span{letter-spacing:.5px}.product-card img{height:210px}.form-actions .action{width:100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 .motion-toggle{position:absolute;right:20px;bottom:36px;border:1px solid #ffffff45;color:#f8f8f7;background:#091521bb;border-radius:4px;padding:7px 10px;font-size:11px;z-index:3}.trade-hero .motion-toggle{bottom:16px}.motion-paused .hero-picture,.motion-paused .orb-ring,.motion-paused .orbit-art i,.motion-paused .orbit-art b{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.motion-toggle{display:none}}
+
+/* V3: photo-led cards with motion only on interaction. */
+.division-photo{width:100%;height:170px;display:block;position:relative;overflow:hidden;background:#173442}
+.division-photo::before{content:"";position:absolute;inset:0;background-image:url('/assets/divisions.webp');background-size:200% 200%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.photo-trade::before{background-position:0 0}.photo-gov::before{background-position:100% 0}.photo-tech::before{background-position:0 100%}.photo-land::before{background-position:100% 100%}
+.division:hover .division-photo::before,.division:focus-within .division-photo::before,.product-card:hover .division-photo::before{transform:scale(1.075)}
+.other-photo{height:180px}
+.supplier-partner{background:#10202f;border-top:1px solid #ffffff18}
+.privacy-note{font-size:12px;color:#bfcbd5;line-height:1.6;margin:0}
+.inquiry-status:empty{display:none}
+.online-inquiry button[disabled]{opacity:.6;cursor:wait}
+.online-inquiry [hidden]{display:none!important}
+.cf .form-actions .action{flex:1;min-width:180px}
+.whatsapp-business{position:fixed;right:18px;bottom:18px;z-index:900;border-radius:28px;background:#146b4e;color:white;padding:13px 20px;font:bold 14px Arial;text-decoration:none;box-shadow:0 3px 18px #0005}
+@media(max-width:490px){.division-photo,.other-photo{height:210px}.whatsapp-business{right:12px;bottom:12px}}
+.division-photo,.other-photo{height:auto;aspect-ratio:16/9}
