@@ -51,13 +51,5 @@
       } finally {clearTimeout(timeout);submit.disabled=false;}
     });
   }
-  if (/^[1-9]\d{7,14}$/.test(cfg.whatsappNumber || '')) {
-    const a=document.createElement('a');
-    a.className='whatsapp-business';
-    a.href='https://wa.me/'+cfg.whatsappNumber;
-    a.target='_blank';a.rel='noopener noreferrer';
-    a.textContent='WhatsApp';a.setAttribute('aria-label','WhatsApp');
-    document.body.append(a);
-  }
   window.MTInquiryBody=body;
 })();

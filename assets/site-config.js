@@ -2,6 +2,5 @@
 // Leave blank until the account and destination email have been tested.
 window.MT_SITE = Object.freeze({
   formId: "",
-  email: "mt.multiservices.llc@gmail.com",
-  whatsappNumber: "16464098822"
+  email: "mt.multiservices.llc@gmail.com"
 });

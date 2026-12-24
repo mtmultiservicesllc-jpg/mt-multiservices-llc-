@@ -22,6 +22,6 @@ section.dom,section.svs,section.win,section.cts,section.cont{padding:80px clamp(
 .online-inquiry button[disabled]{opacity:.6;cursor:wait}
 .online-inquiry [hidden]{display:none!important}
 .cf .form-actions .action{flex:1;min-width:180px}
-.whatsapp-business{position:fixed;right:18px;bottom:18px;z-index:900;border-radius:28px;background:#146b4e;color:white;padding:13px 20px;font:bold 14px Arial;text-decoration:none;box-shadow:0 3px 18px #0005}
-@media(max-width:490px){.division-photo,.other-photo{height:210px}.whatsapp-business{right:12px;bottom:12px}}
+
+@media(max-width:490px){.division-photo,.other-photo{height:210px}}
 .division-photo,.other-photo{height:auto;aspect-ratio:16/9}
