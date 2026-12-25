@@ -1,9 +1,33 @@
-# MT Multiservices LLC — V3.1 (correctif)
-Ce paquet contient uniquement cinq fichiers à remplacer sur la branche global-trade-v3 existante. Ne pas supprimer les autres fichiers.
-- Racine : land.html et README_DEPLOIEMENT_FR.md.
-- Dossier assets : site-config.js, inquiries.js, modern.css.
-Les visuels existants, le catalogue, le référencement et les autres pages restent inchangés.
-Tous les contacts utilisent mt.multiservices.llc@gmail.com. Aucun numéro personnel, WhatsApp ni SMS dans cette révision. Attention : les anciens commits du dépôt public peuvent toujours contenir le numéro.
-La page immobilière ne garantit ni bénéfice, ni prix, ni frais, ni délai. Les visuels sont illustratifs. Toute transaction envisagée reste soumise à un accord écrit et aux vérifications appropriées.
-Les quatre formulaires partagent maintenant le mécanisme de réception. Sans identifiant Formspree, ils ouvrent un brouillon que le visiteur envoie lui-même. Pour l’envoi automatique, créer et valider un formulaire Formspree, puis renseigner son identifiant public dans assets/site-config.js. Tester la réception réelle dans Gmail, sur Preview, avant publication. Vérifier les règles de confidentialité et d’anti-spam du prestataire. Ne jamais mettre de mot de passe ou clé secrète dans le code public.
-Dans Vercel, vérifier le Preview correspondant au dernier commit global-trade-v3, puis tester les formulaires, les deux langues et l’affichage mobile. Ne pas publier avant vérification. Conserver la version de production précédente. Vérifier quelle branche est configurée pour la production avant toute fusion.
+# MT Multiservices LLC — V4 (mise à jour de V3.1)
+
+Cette archive est un **correctif**, pas un site complet : elle suppose que la V3.1 est en ligne et que le dossier assets existant est intact.
+
+## 1. Créer une branche de test
+Dans votre dépôt GitHub, sélectionnez **main** (qui contient V3.1), puis créez la branche **global-trade-v4** depuis main. N'effectuez aucun changement directement sur main avant validation.
+
+## 2. Importer les fichiers
+Décompressez le ZIP. À la racine de global-trade-v4, utilisez Add file > Upload files pour les 8 fichiers racine : index.html, trade.html, land.html, government.html, technology.html, vercel.json, sitemap.xml et README_DEPLOIEMENT_FR.md.
+Validez le commit sur global-trade-v4.
+Puis ouvrez le dossier assets sur GitHub et importez uniquement le fichier modern.css situé dans assets du ZIP. Validez le commit sur global-trade-v4.
+Ne supprimez pas les images, les vidéos, robots.txt, common.js, site-config.js, inquiries.js ou trade.js déjà présents. Le correctif ne remplace pas les paramètres de messagerie.
+
+## 3. Tester la prévisualisation Vercel
+Dans Vercel, ouvrez le déploiement Preview de global-trade-v4 le plus récent. Testez /, /trade, /government, /technology, /land.
+Vérifiez les liens, l'anglais et le français, le menu mobile, le retour à l'accueil et les formulaires.
+Sans identifiant Formspree configuré, les formulaires ouvrent un brouillon d'email; l'utilisateur doit l'envoyer lui-même. Vérifiez la réception d'un message test. Pour activer l'envoi direct, il faudra configurer et tester séparément le formulaire Formspree et son destinataire (mt.multiservices.llc@gmail.com).
+
+## 4. Publier seulement après validation
+Ouvrez une pull request de global-trade-v4 vers main, examinez les fichiers et fusionnez après vérification. Attendez le déploiement Production Ready puis testez le domaine officiel.
+Conservez V3.1 comme version de secours.
+
+## Ce qui change
+- Deux nouvelles pages : Government Contracting et AI, Technology & GRC.
+- Navigation et sitemap alignés sur les cinq URL (accueil + quatre divisions).
+- Les liens .html existants restent utilisables. Les principales anciennes ancres de l'accueil restent accessibles.
+- Deux nouveaux formulaires ciblés, avec le même système email V3.1. Aucun numéro personnel.
+- Contenus de services formulés sans présenter des marchés cibles comme des contrats gagnés. SafeMine AI présenté comme projet interne en développement.
+- Alignement visuel des cartes produits, conservation du design et des images existantes.
+
+## Vérifications locales
+Liens, ancres, fichiers, IDs HTML et éléments des six formulaires vérifiés statiquement. Syntaxe JavaScript vérifiée. Douze simulations de brouillons (EN/FR, aucun envoi réel) réussies.
+Pas de rendu navigateur testé : le navigateur installé n'a pas son binaire. La prévisualisation Vercel et les tests sur téléphone restent indispensables. Aucun changement effectué sur GitHub/Vercel par l'assistant.
